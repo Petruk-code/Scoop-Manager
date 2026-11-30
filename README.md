@@ -6,10 +6,10 @@ membutuhkan hak admin.
 
 ## Status
 
-**Phase 2** — antarmuka sudah punya tiga halaman: Dashboard, Pengaturan bucket,
+**Phase 3** — antarmuka sudah punya tiga halaman: Dashboard, Pengaturan bucket,
 dan Panduan Shims & PATH. Adapter Scoop mendukung install/uninstall aplikasi,
 tambah/hapus bucket, daftar terpasang lewat `scoop export`, serta update bucket
-dan semua aplikasi.
+dan semua aplikasi. Build portabel Windows juga sudah tersedia.
 
 ## Prasyarat
 
@@ -31,6 +31,15 @@ Build renderer + main + preload:
 pnpm build
 ```
 
+Buat paket portabel Windows (zip, tanpa installer/admin):
+
+```powershell
+pnpm dist
+```
+
+Hasilnya ada di `dist/scoop-manager-<versi>-win-x64.zip`. Arsip ini bisa
+dipakai langsung atau dipublish sebagai manifest di bucket Scoop.
+
 Cek tipe:
 
 ```powershell
@@ -49,8 +58,7 @@ pnpm typecheck
 ## Rencana phase berikutnya
 
 1. Pengaturan tema
-2. Penambahan manifest aplikasi ke bucket
-3. Packaging installer aplikasi ini
+2. Publikasi paket portabel ke release dan manifest bucket untuk aplikasi ini
 
 ## Bucket
 
