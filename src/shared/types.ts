@@ -13,6 +13,9 @@ export interface PackageManager {
   install(appId: string): Promise<CommandResult>
   uninstall(appId: string): Promise<CommandResult>
   list(): Promise<string[]>
+  listBuckets(): Promise<ScoopBucket[]>
+  addBucket(name: string, source: string): Promise<CommandResult>
+  removeBucket(name: string): Promise<CommandResult>
   updateAll(): Promise<CommandResult>
 }
 
@@ -31,6 +34,13 @@ export interface InstalledApp {
   version: string
   source: string
   updated?: string
+}
+
+export interface ScoopBucket {
+  name: string
+  source: string
+  updated?: string
+  manifests?: number
 }
 
 export interface ScoopStatus {

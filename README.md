@@ -6,9 +6,10 @@ membutuhkan hak admin.
 
 ## Status
 
-**Phase 1** — adapter Scoop sudah berfungsi: status Scoop, katalog aplikasi,
-install/uninstall, daftar terpasang (lewat `scoop export`), serta update bucket
-dan semua aplikasi. Antarmuka masih sederhana dan akan dipoles di phase berikutnya.
+**Phase 2** — antarmuka sudah punya tiga halaman: Dashboard, Pengaturan bucket,
+dan Panduan Shims & PATH. Adapter Scoop mendukung install/uninstall aplikasi,
+tambah/hapus bucket, daftar terpasang lewat `scoop export`, serta update bucket
+dan semua aplikasi.
 
 ## Prasyarat
 
@@ -38,16 +39,18 @@ pnpm typecheck
 
 ## Fitur
 
-1. Dashboard status Scoop
-2. Katalog aplikasi + install/uninstall
-3. Daftar aplikasi terpasang (dari `scoop export`)
-4. Update (`scoop update` dan `scoop update *`)
+1. Dashboard: status Scoop, pencarian, filter kategori, katalog, dan daftar
+   aplikasi terpasang
+2. Install/uninstall aplikasi lewat adapter Scoop
+3. Pengaturan bucket: lihat, tambah (https), dan hapus bucket
+4. Panduan Shims & PATH dengan perintah yang bisa disalin
+5. Update bucket dan semua aplikasi
 
 ## Rencana phase berikutnya
 
-1. Pengaturan bucket dan tema
-2. Halaman Panduan Shims & PATH lengkap
-3. Polishing antarmuka
+1. Pengaturan tema
+2. Penambahan manifest aplikasi ke bucket
+3. Packaging installer aplikasi ini
 
 ## Bucket
 
@@ -82,6 +85,9 @@ interface PackageManager {
   install(appId: string): Promise<CommandResult>
   uninstall(appId: string): Promise<CommandResult>
   list(): Promise<string[]>
+  listBuckets(): Promise<ScoopBucket[]>
+  addBucket(name: string, source: string): Promise<CommandResult>
+  removeBucket(name: string): Promise<CommandResult>
   updateAll(): Promise<CommandResult>
 }
 ```

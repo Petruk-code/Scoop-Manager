@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from "electron"
+import { app, BrowserWindow, clipboard, ipcMain } from "electron"
 import { fileURLToPath } from "node:url"
 import fs from "node:fs"
 import { scoopManager } from "./scoop"
@@ -60,12 +60,24 @@ function setupHandlers(): void {
   })
 
   ipcMain.handle("scoop-list", async () => scoopManager.listDetailed())
+  ipcMain.handle("scoop-buckets", async () => scoopManager.listBuckets())
   ipcMain.handle("scoop-install", async (_event, appId: string) =>
     scoopManager.install(appId),
   )
   ipcMain.handle("scoop-uninstall", async (_event, appId: string) =>
     scoopManager.uninstall(appId),
   )
+  ipcMain.handle(
+    "scoop-bucket-add",
+    async (_event, name: string, source: string) =>
+      scoopManager.addBucket(name, source),
+  )
+  ipcMain.handle("scoop-bucket-remove", async (_event, name: string) =>
+    scoopManager.removeBucket(name),
+  )
+  ipcMain.handle("copy-text", async (_event, text: string) => {
+    clipboard.writeText(text)
+  })
   ipcMain.handle("scoop-update", async () => scoopManager.update())
   ipcMain.handle("scoop-update-all", async () => scoopManager.updateAll())
 }

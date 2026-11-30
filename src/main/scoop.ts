@@ -6,9 +6,11 @@ import type {
   CommandResult,
   InstalledApp,
   PackageManager,
+  ScoopBucket,
 } from "../shared/types"
 
 const SAFE_ID = /^[a-zA-Z0-9._/-]+$/
+const BUCKET_NAME = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/
 
 export function isSafeScoopId(id: string): boolean {
   return (
@@ -17,6 +19,19 @@ export function isSafeScoopId(id: string): boolean {
     !id.startsWith("/") &&
     !id.endsWith("/")
   )
+}
+
+export function isSafeBucketName(name: string): boolean {
+  return BUCKET_NAME.test(name) && !name.includes("..")
+}
+
+export function isValidBucketSource(source: string): boolean {
+  try {
+    const url = new URL(source)
+    return url.protocol === "https:" && Boolean(url.hostname)
+  } catch {
+    return false
+  }
 }
 
 export function getScoopScript(): string {
@@ -97,6 +112,16 @@ function runScoop(args: string[]): Promise<CommandResult> {
   })
 }
 
+function bacaTanggal(nilai: unknown): string | undefined {
+  if (typeof nilai === "string") return nilai
+  if (!nilai || typeof nilai !== "object") return undefined
+
+  const objek = nilai as Record<string, unknown>
+  if (typeof objek.DateTime === "string") return objek.DateTime
+  if (typeof objek.value === "string") return objek.value
+  return undefined
+}
+
 export function parseScoopExport(raw: string): InstalledApp[] {
   try {
     const data = JSON.parse(raw) as { apps?: unknown }
@@ -110,7 +135,28 @@ export function parseScoopExport(raw: string): InstalledApp[] {
         name: String(item.Name),
         version: String(item.Version ?? ""),
         source: String(item.Source ?? ""),
-        updated: typeof item.Updated === "string" ? item.Updated : undefined,
+        updated: bacaTanggal(item.Updated),
+      }))
+  } catch {
+    return []
+  }
+}
+
+export function parseScoopBuckets(raw: string): ScoopBucket[] {
+  try {
+    const data = JSON.parse(raw) as { buckets?: unknown }
+    const buckets = Array.isArray(data?.buckets) ? data.buckets : []
+
+    return buckets
+      .filter((item): item is Record<string, unknown> => {
+        return !!item && typeof item === "object" && typeof item.Name === "string"
+      })
+      .map((item) => ({
+        name: String(item.Name),
+        source: String(item.Source ?? ""),
+        updated: bacaTanggal(item.Updated),
+        manifests:
+          typeof item.Manifests === "number" ? item.Manifests : undefined,
       }))
   } catch {
     return []
@@ -154,6 +200,28 @@ export class ScoopAdapter implements PackageManager {
   async listDetailed(): Promise<InstalledApp[]> {
     const result = await runScoop(["export"])
     return result.ok ? parseScoopExport(result.stdout ?? "") : []
+  }
+
+  async listBuckets(): Promise<ScoopBucket[]> {
+    const result = await runScoop(["export"])
+    return result.ok ? parseScoopBuckets(result.stdout ?? "") : []
+  }
+
+  async addBucket(name: string, source: string): Promise<CommandResult> {
+    if (!isSafeBucketName(name)) {
+      return { ok: false, error: "Nama bucket tidak valid" }
+    }
+    if (!isValidBucketSource(source)) {
+      return { ok: false, error: "Sumber bucket harus berupa URL https" }
+    }
+    return runScoop(["bucket", "add", name, source])
+  }
+
+  async removeBucket(name: string): Promise<CommandResult> {
+    if (!isSafeBucketName(name)) {
+      return { ok: false, error: "Nama bucket tidak valid" }
+    }
+    return runScoop(["bucket", "rm", name])
   }
 
   async update(): Promise<CommandResult> {
