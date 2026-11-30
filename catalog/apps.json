@@ -71,6 +71,15 @@
       "info": "Pengelola mod untuk game Bethesda seperti Skyrim dan Fallout.",
       "website": "https://github.com/ModOrganizer2/modorganizer",
       "icon": ""
+    },
+    {
+      "name": "Sparkle Custom",
+      "scoopId": "scoop-manager/sparkle-custom",
+      "bucket": "scoop-manager",
+      "category": "Utilitas",
+      "info": "Build kustom Sparkle dengan tweak Clean Uninstall Autodesk.",
+      "website": "https://github.com/Petruk-code/Sparkle-Releases",
+      "icon": ""
     }
   ]
 }

@@ -66,9 +66,10 @@ Tambahkan dengan:
 scoop bucket add scoop-manager https://github.com/Petruk-code/Scoop-bucket
 ```
 
-Aplikasi dari bucket tersebut (`filebrowser`, `draw.io`, dan `modorganizer2`)
-sudah masuk katalog. Jika bucket belum aktif, kartunya akan menampilkan penanda
-**Bucket belum aktif** dan tombol **Tambah bucket** yang membuka halaman Pengaturan.
+Aplikasi dari bucket tersebut (`filebrowser`, `draw.io`, `modorganizer2`, dan
+`sparkle-custom`) sudah masuk katalog. Jika bucket belum aktif, kartunya akan
+menampilkan penanda **Bucket belum aktif** dan tombol **Tambah bucket** yang
+membuka halaman Pengaturan.
 
 ## Batasan
 
