@@ -1,6 +1,6 @@
 {
   "name": "scoop-manager",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
@@ -35,6 +35,7 @@
   "build": {
     "appId": "id.petrukcode.scoopmanager",
     "productName": "Scoop Manager",
+    "icon": "build/icon.png",
     "electronDist": "node_modules/electron/dist",
     "npmRebuild": false,
     "asar": true,
@@ -48,6 +49,7 @@
       "package.json"
     ],
     "win": {
+      "icon": "build/icon.ico",
       "target": [
         {
           "target": "zip",

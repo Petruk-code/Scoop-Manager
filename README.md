@@ -6,10 +6,11 @@ membutuhkan hak admin.
 
 ## Status
 
-**Phase 4** - antarmuka sudah punya tiga halaman: Dashboard, Pengaturan bucket,
+**Phase 5** - antarmuka sudah punya tiga halaman: Dashboard, Pengaturan bucket,
 dan Panduan Shims & PATH. Adapter Scoop mendukung install/uninstall aplikasi,
 tambah/hapus bucket, daftar terpasang lewat `scoop export`, serta update bucket
-dan semua aplikasi. Build portabel Windows dan preferensi tema sudah tersedia.
+dan semua aplikasi. Build portabel Windows, preferensi tema, dan ikon kustom
+sudah tersedia.
 
 ## Prasyarat
 
@@ -40,6 +41,13 @@ pnpm dist
 Hasilnya ada di `dist/scoop-manager-<versi>-win-x64.zip`. Arsip ini bisa
 dipakai langsung atau dipublish sebagai manifest di bucket Scoop.
 
+Ikon ada di `build/icon.ico` (16-256 px) dan `build/icon.png`. Sumber
+pembuatnya ada di `build/make-icon.py`; untuk membuat ulang:
+
+```powershell
+uv run --with pillow python build/make-icon.py
+```
+
 Cek tipe:
 
 ```powershell
@@ -58,8 +66,7 @@ pnpm typecheck
 
 ## Rencana phase berikutnya
 
-1. Ikon aplikasi kustom
-2. Penandatanganan kode untuk rilis publik
+1. Penandatanganan kode untuk rilis publik
 
 ## Bucket
 
