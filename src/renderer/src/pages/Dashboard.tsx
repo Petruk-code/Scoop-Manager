@@ -14,6 +14,7 @@ interface Props {
   buckets: ScoopBucket[]
   busy: string | null
   jalankan: Jalankan
+  onBukaPengaturan: () => void
 }
 
 function namaDariId(scoopId: string): string {
@@ -27,6 +28,7 @@ export default function Dashboard({
   buckets,
   busy,
   jalankan,
+  onBukaPengaturan,
 }: Props) {
   const [cari, setCari] = useState("")
   const [kategori, setKategori] = useState("Semua")
@@ -153,6 +155,9 @@ export default function Dashboard({
           <div className="grid">
             {katalogTerfilter.map((app) => {
               const terpasang = sudahTerpasang(app.scoopId)
+              const bucketAktif = buckets.some(
+                (bucket) => bucket.name.toLowerCase() === app.bucket.toLowerCase(),
+              )
               return (
                 <article className="kartu-app" key={app.scoopId}>
                   <div className="kartu-atas">
@@ -166,6 +171,9 @@ export default function Dashboard({
                     {terpasang && (
                       <span className="lencana hijau">Terpasang</span>
                     )}
+                    {!bucketAktif && (
+                      <span className="lencana kuning">Bucket belum aktif</span>
+                    )}
                   </div>
                   <p className="info">{app.info}</p>
                   <p className="id-app">
@@ -175,9 +183,16 @@ export default function Dashboard({
                     <a href={app.website} target="_blank" rel="noreferrer">
                       Situs
                     </a>
+                    {!bucketAktif && (
+                      <button type="button" onClick={onBukaPengaturan}>
+                        Tambah bucket
+                      </button>
+                    )}
                     <button
                       type="button"
-                      disabled={busy !== null || !status.available}
+                      disabled={
+                        busy !== null || !status.available || !bucketAktif
+                      }
                       onClick={() =>
                         void jalankan(
                           `Install ${app.name}`,

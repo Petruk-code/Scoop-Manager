@@ -416,6 +416,11 @@ select:focus {
   color: #9ecbff;
 }
 
+.lencana.kuning {
+  background: #4a3a17;
+  color: #f4cf8b;
+}
+
 .lencana.merah {
   background: #4a1f28;
   color: #ff9aa8;

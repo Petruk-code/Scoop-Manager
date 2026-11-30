@@ -147,6 +147,7 @@ export default function App() {
             buckets={buckets}
             busy={busy}
             jalankan={jalankan}
+            onBukaPengaturan={() => setHalaman("pengaturan")}
           />
         )}
         {halaman === "pengaturan" && (
