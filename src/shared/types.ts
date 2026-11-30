@@ -25,3 +25,15 @@ export interface CatalogApp {
   website: string
   icon: string
 }
+
+export interface InstalledApp {
+  name: string
+  version: string
+  source: string
+  updated?: string
+}
+
+export interface ScoopStatus {
+  available: boolean
+  version: string
+}

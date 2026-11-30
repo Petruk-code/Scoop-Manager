@@ -6,8 +6,9 @@ membutuhkan hak admin.
 
 ## Status
 
-**Phase 0** — kerangka Electron + React + TypeScript sudah siap, tapi fitur
-katalog, install, uninstall, dan update belum diimplementasikan.
+**Phase 1** — adapter Scoop sudah berfungsi: status Scoop, katalog aplikasi,
+install/uninstall, daftar terpasang (lewat `scoop export`), serta update bucket
+dan semua aplikasi. Antarmuka masih sederhana dan akan dipoles di phase berikutnya.
 
 ## Prasyarat
 
@@ -35,14 +36,18 @@ Cek tipe:
 pnpm typecheck
 ```
 
-## Rencana fitur
+## Fitur
 
 1. Dashboard status Scoop
 2. Katalog aplikasi + install/uninstall
 3. Daftar aplikasi terpasang (dari `scoop export`)
 4. Update (`scoop update` dan `scoop update *`)
-5. Pengaturan bucket dan tema
-6. Panduan Shims & PATH
+
+## Rencana phase berikutnya
+
+1. Pengaturan bucket dan tema
+2. Halaman Panduan Shims & PATH lengkap
+3. Polishing antarmuka
 
 ## Bucket
 

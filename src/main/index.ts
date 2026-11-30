@@ -1,9 +1,15 @@
 import { app, BrowserWindow, ipcMain } from "electron"
 import { fileURLToPath } from "node:url"
+import fs from "node:fs"
+import { scoopManager } from "./scoop"
+import type { CatalogApp } from "../shared/types"
 
 const devUrl = process.env.VITE_DEV_SERVER_URL
 const rendererIndex = fileURLToPath(
   new URL("../renderer/index.html", import.meta.url),
+)
+const catalogPath = fileURLToPath(
+  new URL("../../catalog/apps.json", import.meta.url),
 )
 
 function createWindow(): void {
@@ -29,8 +35,43 @@ function createWindow(): void {
   }
 }
 
-app.whenReady().then(() => {
+function readCatalog(): CatalogApp[] {
+  try {
+    const data = JSON.parse(fs.readFileSync(catalogPath, "utf8")) as {
+      apps?: CatalogApp[]
+    }
+    return Array.isArray(data.apps) ? data.apps : []
+  } catch (error) {
+    console.error("Gagal membaca katalog:", error)
+    return []
+  }
+}
+
+function setupHandlers(): void {
   ipcMain.handle("get-app-version", () => app.getVersion())
+  ipcMain.handle("get-catalog", () => readCatalog())
+
+  ipcMain.handle("scoop-status", async () => {
+    const available = await scoopManager.isAvailable()
+    return {
+      available,
+      version: available ? await scoopManager.version() : "tidak tersedia",
+    }
+  })
+
+  ipcMain.handle("scoop-list", async () => scoopManager.listDetailed())
+  ipcMain.handle("scoop-install", async (_event, appId: string) =>
+    scoopManager.install(appId),
+  )
+  ipcMain.handle("scoop-uninstall", async (_event, appId: string) =>
+    scoopManager.uninstall(appId),
+  )
+  ipcMain.handle("scoop-update", async () => scoopManager.update())
+  ipcMain.handle("scoop-update-all", async () => scoopManager.updateAll())
+}
+
+app.whenReady().then(() => {
+  setupHandlers()
   createWindow()
 
   app.on("activate", () => {

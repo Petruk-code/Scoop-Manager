@@ -1,3 +1,49 @@
 {
-  "apps": []
+  "apps": [
+    {
+      "name": "Git",
+      "scoopId": "git",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Sistem kontrol versi terdistribusi.",
+      "website": "https://git-scm.com/",
+      "icon": ""
+    },
+    {
+      "name": "7-Zip",
+      "scoopId": "7zip",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Aplikasi kompresi dan ekstraksi arsip.",
+      "website": "https://www.7-zip.org/",
+      "icon": ""
+    },
+    {
+      "name": "Visual Studio Code",
+      "scoopId": "extras/vscode",
+      "bucket": "extras",
+      "category": "Pengembangan",
+      "info": "Editor kode ringan dengan banyak ekstensi.",
+      "website": "https://code.visualstudio.com/",
+      "icon": ""
+    },
+    {
+      "name": "Neovim",
+      "scoopId": "neovim",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Editor berbasis Vim dengan dukungan Lua.",
+      "website": "https://neovim.io/",
+      "icon": ""
+    },
+    {
+      "name": "Mozilla Firefox",
+      "scoopId": "extras/firefox",
+      "bucket": "extras",
+      "category": "Peramban",
+      "info": "Peramban web cepat dan berfokus pada privasi.",
+      "website": "https://www.mozilla.org/firefox/",
+      "icon": ""
+    }
+  ]
 }
