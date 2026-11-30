@@ -89,6 +89,348 @@
       "info": "Antarmuka desktop untuk mengelola aplikasi Scoop.",
       "website": "https://github.com/Petruk-code/Scoop-Manager",
       "icon": ""
+    },
+    {
+      "name": "bat",
+      "scoopId": "bat",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Penampil berkas mirip `cat` dengan pewarnaan sintaks dan integrasi Git.",
+      "website": "https://github.com/sharkdp/bat",
+      "icon": ""
+    },
+    {
+      "name": "bottom",
+      "scoopId": "bottom",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Pemantau sistem berbasis terminal dengan grafik CPU, memori, dan disk.",
+      "website": "https://github.com/ClementTsang/bottom",
+      "icon": ""
+    },
+    {
+      "name": "Bun",
+      "scoopId": "bun",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Runtime JavaScript dan TypeScript cepat dengan pengelola paket bawaan.",
+      "website": "https://bun.sh/",
+      "icon": ""
+    },
+    {
+      "name": "CA Certificates",
+      "scoopId": "cacert",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Kumpulan sertifikat CA untuk validasi TLS pada aplikasi.",
+      "website": "https://curl.se/docs/caextract.html",
+      "icon": ""
+    },
+    {
+      "name": "Composer",
+      "scoopId": "composer",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Pengelola dependensi untuk PHP.",
+      "website": "https://getcomposer.org/",
+      "icon": ""
+    },
+    {
+      "name": "GNU Coreutils",
+      "scoopId": "coreutils",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Utilitas baris perintah GNU seperti `ls`, `cp`, dan `mv` untuk Windows.",
+      "website": "https://www.gnu.org/software/coreutils/",
+      "icon": ""
+    },
+    {
+      "name": "curl",
+      "scoopId": "curl",
+      "bucket": "main",
+      "category": "Jaringan",
+      "info": "Klien baris perintah untuk mentransfer data lewat HTTP, HTTPS, dan protokol lain.",
+      "website": "https://curl.se/",
+      "icon": ""
+    },
+    {
+      "name": ".NET 10 SDK",
+      "scoopId": "versions/dotnet10-sdk",
+      "bucket": "versions",
+      "category": "Pengembangan",
+      "info": "SDK .NET 10 untuk membangun aplikasi C#, F#, dan Visual Basic.",
+      "website": "https://dotnet.microsoft.com/download/dotnet/10.0",
+      "icon": ""
+    },
+    {
+      "name": "eza",
+      "scoopId": "eza",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Pengganti `ls` modern dengan pewarnaan, ikon, dan tampilan pohon.",
+      "website": "https://github.com/eza-community/eza",
+      "icon": ""
+    },
+    {
+      "name": "fd",
+      "scoopId": "fd",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Pencari berkas cepat dan ramah regex, alternatif `find`.",
+      "website": "https://github.com/sharkdp/fd",
+      "icon": ""
+    },
+    {
+      "name": "fnm",
+      "scoopId": "fnm",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Pengelola versi Node.js yang cepat dan ringan.",
+      "website": "https://github.com/Schniz/fnm",
+      "icon": ""
+    },
+    {
+      "name": "fzf",
+      "scoopId": "fzf",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Pencarian interaktif berbasis fuzzy untuk baris perintah.",
+      "website": "https://github.com/junegunn/fzf",
+      "icon": ""
+    },
+    {
+      "name": "GNU Awk",
+      "scoopId": "gawk",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Implementasi GNU AWK untuk pemrosesan teks dan laporan.",
+      "website": "https://www.gnu.org/software/gawk/",
+      "icon": ""
+    },
+    {
+      "name": "GitHub CLI",
+      "scoopId": "gh",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Klien GitHub resmi untuk issue, pull request, dan rilis dari terminal.",
+      "website": "https://cli.github.com/",
+      "icon": ""
+    },
+    {
+      "name": "GNU grep",
+      "scoopId": "grep",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Pencarian teks berbasis pola dari GNU.",
+      "website": "https://www.gnu.org/software/grep/",
+      "icon": ""
+    },
+    {
+      "name": "Hack Nerd Font",
+      "scoopId": "nerd-fonts/Hack-NF",
+      "bucket": "nerd-fonts",
+      "category": "Font",
+      "info": "Font Hack dengan ikon Nerd Font untuk terminal dan editor.",
+      "website": "https://github.com/ryanoasis/nerd-fonts",
+      "icon": ""
+    },
+    {
+      "name": "JetBrains Mono Nerd Font",
+      "scoopId": "nerd-fonts/JetBrainsMono-NF",
+      "bucket": "nerd-fonts",
+      "category": "Font",
+      "info": "Font JetBrains Mono dengan ikon Nerd Font untuk terminal dan editor.",
+      "website": "https://github.com/ryanoasis/nerd-fonts",
+      "icon": ""
+    },
+    {
+      "name": "less",
+      "scoopId": "less",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Penampil teks interaktif untuk membaca berkas halaman per halaman.",
+      "website": "https://www.greenwoodsoftware.com/less/",
+      "icon": ""
+    },
+    {
+      "name": "MySQL",
+      "scoopId": "mysql",
+      "bucket": "main",
+      "category": "Basis Data",
+      "info": "Klien dan alat baris perintah untuk MySQL.",
+      "website": "https://www.mysql.com/",
+      "icon": ""
+    },
+    {
+      "name": "OmniSharp",
+      "scoopId": "omnisharp",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Server bahasa C# untuk penyelesaian kode dan diagnostik di editor.",
+      "website": "https://github.com/OmniSharp/omnisharp-roslyn",
+      "icon": ""
+    },
+    {
+      "name": "PHP",
+      "scoopId": "php",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Runtime PHP stabil terbaru untuk aplikasi web dan skrip.",
+      "website": "https://www.php.net/",
+      "icon": ""
+    },
+    {
+      "name": "PHP 8.2",
+      "scoopId": "versions/php82",
+      "bucket": "versions",
+      "category": "Pengembangan",
+      "info": "Runtime PHP 8.2 untuk kompatibilitas proyek lama.",
+      "website": "https://www.php.net/",
+      "icon": ""
+    },
+    {
+      "name": "PHP 8.3",
+      "scoopId": "versions/php83",
+      "bucket": "versions",
+      "category": "Pengembangan",
+      "info": "Runtime PHP 8.3 untuk aplikasi web.",
+      "website": "https://www.php.net/",
+      "icon": ""
+    },
+    {
+      "name": "PHP 8.4",
+      "scoopId": "versions/php84",
+      "bucket": "versions",
+      "category": "Pengembangan",
+      "info": "Runtime PHP 8.4 untuk aplikasi web.",
+      "website": "https://www.php.net/",
+      "icon": ""
+    },
+    {
+      "name": "pnpm",
+      "scoopId": "pnpm",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Pengelola paket JavaScript yang cepat dan hemat ruang.",
+      "website": "https://pnpm.io/",
+      "icon": ""
+    },
+    {
+      "name": "PostgreSQL",
+      "scoopId": "postgresql",
+      "bucket": "main",
+      "category": "Basis Data",
+      "info": "Klien dan alat administrasi untuk PostgreSQL.",
+      "website": "https://www.postgresql.org/",
+      "icon": ""
+    },
+    {
+      "name": "ripgrep",
+      "scoopId": "ripgrep",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Pencarian teks rekursif cepat dengan dukungan regex.",
+      "website": "https://github.com/BurntSushi/ripgrep",
+      "icon": ""
+    },
+    {
+      "name": "Rustup",
+      "scoopId": "rustup",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Pengelola toolchain Rust dan komponennya.",
+      "website": "https://rustup.rs/",
+      "icon": ""
+    },
+    {
+      "name": "GNU sed",
+      "scoopId": "sed",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Editor aliran GNU untuk menyaring dan mengubah teks.",
+      "website": "https://www.gnu.org/software/sed/",
+      "icon": ""
+    },
+    {
+      "name": "Starship",
+      "scoopId": "starship",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Prompt terminal lintas shell yang cepat dan dapat dikustomisasi.",
+      "website": "https://starship.rs/",
+      "icon": ""
+    },
+    {
+      "name": "sudo",
+      "scoopId": "sudo",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Menjalankan perintah tertentu dengan elevasi sesuai permintaan pengguna.",
+      "website": "https://github.com/gerardog/sudo",
+      "icon": ""
+    },
+    {
+      "name": "touch",
+      "scoopId": "touch",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Membuat berkas kosong atau memperbarui cap waktu seperti perintah Unix.",
+      "website": "https://www.gnu.org/software/coreutils/",
+      "icon": ""
+    },
+    {
+      "name": "Tree-sitter",
+      "scoopId": "tree-sitter",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Pustaka parser inkremental untuk editor dan analisis kode.",
+      "website": "https://tree-sitter.github.io/tree-sitter/",
+      "icon": ""
+    },
+    {
+      "name": "uv",
+      "scoopId": "uv",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Pengelola paket dan lingkungan Python yang sangat cepat.",
+      "website": "https://github.com/astral-sh/uv",
+      "icon": ""
+    },
+    {
+      "name": "wget",
+      "scoopId": "wget",
+      "bucket": "main",
+      "category": "Jaringan",
+      "info": "Klien baris perintah untuk mengunduh berkas lewat HTTP, HTTPS, dan FTP.",
+      "website": "https://www.gnu.org/software/wget/",
+      "icon": ""
+    },
+    {
+      "name": "which",
+      "scoopId": "which",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Menampilkan lokasi perintah yang akan dijalankan dari PATH.",
+      "website": "https://github.com/rprichard/win32-port-of-unix-which",
+      "icon": ""
+    },
+    {
+      "name": "Zig",
+      "scoopId": "zig",
+      "bucket": "main",
+      "category": "Pengembangan",
+      "info": "Bahasa pemrograman sistem beserta toolchain bawaan.",
+      "website": "https://ziglang.org/",
+      "icon": ""
+    },
+    {
+      "name": "zoxide",
+      "scoopId": "zoxide",
+      "bucket": "main",
+      "category": "Utilitas",
+      "info": "Navigasi direktori pintar yang mempelajari direktori yang sering dipakai.",
+      "website": "https://github.com/ajeetdsouza/zoxide",
+      "icon": ""
     }
   ]
 }

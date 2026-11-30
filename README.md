@@ -12,6 +12,10 @@ tambah/hapus bucket, daftar terpasang lewat `scoop export`, serta update bucket
 dan semua aplikasi. Build portabel Windows, preferensi tema, dan ikon kustom
 sudah tersedia.
 
+Katalog mencakup aplikasi dari bucket resmi (`main`, `extras`, `versions`,
+`nerd-fonts`) dan bucket pribadi `scoop-manager`. Aplikasi yang sudah tersedia
+di bucket resmi tidak diduplikat sebagai manifest baru.
+
 ## Prasyarat
 
 - Windows 10/11
