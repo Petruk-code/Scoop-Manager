@@ -53,6 +53,15 @@
       "info": "Pengelola berkas berbasis web dalam satu executable portabel.",
       "website": "https://github.com/filebrowser/filebrowser",
       "icon": ""
+    },
+    {
+      "name": "draw.io",
+      "scoopId": "scoop-manager/drawio",
+      "bucket": "scoop-manager",
+      "category": "Produktivitas",
+      "info": "Editor diagram portabel untuk flowchart, UML, dan sketsa.",
+      "website": "https://www.drawio.com/",
+      "icon": ""
     }
   ]
 }
