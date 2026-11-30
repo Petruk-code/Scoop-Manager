@@ -62,6 +62,15 @@
       "info": "Editor diagram portabel untuk flowchart, UML, dan sketsa.",
       "website": "https://www.drawio.com/",
       "icon": ""
+    },
+    {
+      "name": "Mod Organizer 2",
+      "scoopId": "scoop-manager/modorganizer2",
+      "bucket": "scoop-manager",
+      "category": "Permainan",
+      "info": "Pengelola mod untuk game Bethesda seperti Skyrim dan Fallout.",
+      "website": "https://github.com/ModOrganizer2/modorganizer",
+      "icon": ""
     }
   ]
 }
