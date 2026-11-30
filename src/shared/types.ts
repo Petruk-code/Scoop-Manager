@@ -1,5 +1,7 @@
 export type ManagerId = "scoop"
 
+export type Tema = "sistem" | "terang" | "gelap"
+
 export interface CommandResult {
   ok: boolean
   stdout?: string

@@ -1,7 +1,91 @@
 :root {
+  color-scheme: dark;
+  --latar: #0d111a;
+  --permukaan-2: #121827;
+  --input-latar: #121927;
+  --panel: #161d2d;
+  --sukses-latar: #16372b;
+  --hijau-latar: #174633;
+  --biru-latar: #1e3355;
+  --tombol: #24314a;
+  --garis-sidebar: #25304a;
+  --ikon: #25324b;
+  --primer: #2563a8;
+  --sukses-garis: #275c46;
+  --garis: #2d3952;
+  --primer-hover: #2d74c2;
+  --tombol-hover: #2f3e5d;
+  --input-garis: #34415c;
+  --bahaya-latar: #3a2029;
+  --info-latar: #3a2a17;
+  --tombol-garis: #3a4b6b;
+  --aksen-biru: #3b82c4;
+  --merah-latar: #4a1f28;
+  --kuning-latar: #4a3a17;
+  --bahaya-hover: #4d2834;
+  --tombol-garis-hover: #53688f;
+  --fokus: #5b8fd0;
+  --bahaya-garis: #6b3643;
+  --info-garis: #6b5227;
+  --aksen: #7dd3a8;
+  --teks-samping: #8492ad;
+  --teks-kode: #9ecbff;
+  --sukses: #a7e9c8;
+  --teks-redup: #aab7d0;
+  --kode-teks: #c7d6f0;
+  --teks: #e8edf6;
+  --info: #f4cf8b;
+  --bahaya: #ff9aa8;
+  --teks-aktif: #ffffff;
+  --kode-latar: #0d111a;
+}
+
+:root.tema-terang {
+  color-scheme: light;
+  --latar: #f5f7fb;
+  --permukaan-2: #e9eef6;
+  --input-latar: #ffffff;
+  --panel: #ffffff;
+  --sukses-latar: #e8f7ef;
+  --hijau-latar: #e4f6ec;
+  --biru-latar: #e6f0ff;
+  --tombol: #ffffff;
+  --garis-sidebar: #d3dbea;
+  --ikon: #e6ecf6;
+  --primer: #2563a8;
+  --sukses-garis: #9ed7bb;
+  --garis: #d3dbea;
+  --primer-hover: #1d4f87;
+  --tombol-hover: #eef2f8;
+  --input-garis: #c3cee0;
+  --bahaya-latar: #ffedf0;
+  --info-latar: #fff4d6;
+  --tombol-garis: #c3cee0;
+  --aksen-biru: #3b82c4;
+  --merah-latar: #ffe6ea;
+  --kuning-latar: #fff2d2;
+  --bahaya-hover: #ffdde3;
+  --tombol-garis-hover: #a8b7ce;
+  --fokus: #3b82c4;
+  --bahaya-garis: #e8aab5;
+  --info-garis: #e8c77a;
+  --aksen: #167c62;
+  --teks-samping: #6b7891;
+  --teks-kode: #1d5fa8;
+  --sukses: #176b4c;
+  --teks-redup: #46536b;
+  --kode-teks: #26364d;
+  --teks: #1b2433;
+  --info: #8a5a00;
+  --bahaya: #a32135;
+  --teks-aktif: #1b2433;
+  --kode-latar: #f0f3f8;
+}
+
+:root {
   font-family: "Segoe UI", system-ui, sans-serif;
-  color: #e8edf6;
-  background: #0d111a;
+  color: var(--teks);
+  background: var(--latar);
   font-synthesis: none;
 }
 
@@ -23,19 +107,19 @@ button,
 a.tombol,
 .aksi a {
   cursor: pointer;
-  border: 1px solid #3a4b6b;
+  border: 1px solid var(--tombol-garis);
   border-radius: 8px;
   padding: 0.45rem 0.9rem;
-  color: #e8edf6;
-  background: #24314a;
+  color: var(--teks);
+  background: var(--tombol);
   text-decoration: none;
   transition: background 120ms ease, border-color 120ms ease;
 }
 
 button:hover:not(:disabled),
 .aksi a:hover {
-  background: #2f3e5d;
-  border-color: #53688f;
+  background: var(--tombol-hover);
+  border-color: var(--tombol-garis-hover);
 }
 
 button:disabled {
@@ -44,26 +128,26 @@ button:disabled {
 }
 
 .tombol-primer {
-  background: #2563a8;
-  border-color: #3b82c4;
+  background: var(--primer);
+  border-color: var(--aksen-biru);
 }
 
 .tombol-primer:hover:not(:disabled) {
-  background: #2d74c2;
+  background: var(--primer-hover);
 }
 
 .tombol-bahaya {
-  color: #ffb4be;
-  border-color: #6b3643;
-  background: #3a2029;
+  color: var(--bahaya);
+  border-color: var(--bahaya-garis);
+  background: var(--bahaya-latar);
 }
 
 .tombol-bahaya:hover:not(:disabled) {
-  background: #4d2834;
+  background: var(--bahaya-hover);
 }
 
 code {
-  color: #9ecbff;
+  color: var(--teks-kode);
   font-family: Consolas, "Cascadia Code", monospace;
   font-size: 0.88em;
 }
@@ -72,16 +156,16 @@ input,
 select {
   width: 100%;
   padding: 0.55rem 0.7rem;
-  color: #e8edf6;
-  background: #121927;
-  border: 1px solid #34415c;
+  color: var(--teks);
+  background: var(--input-latar);
+  border: 1px solid var(--input-garis);
   border-radius: 8px;
   outline: none;
 }
 
 input:focus,
 select:focus {
-  border-color: #5b8fd0;
+  border-color: var(--fokus);
   box-shadow: 0 0 0 2px rgba(91, 143, 208, 0.2);
 }
 
@@ -96,8 +180,8 @@ select:focus {
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem 1rem;
-  background: #121827;
-  border-right: 1px solid #25304a;
+  background: var(--permukaan-2);
+  border-right: 1px solid var(--garis-sidebar);
 }
 
 .brand {
@@ -112,8 +196,8 @@ select:focus {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #3b82c4, #7dd3a8);
-  color: #0d111a;
+  background: linear-gradient(135deg, var(--aksen-biru), var(--aksen));
+  color: var(--latar);
   font-weight: 800;
   font-size: 1.15rem;
 }
@@ -125,7 +209,7 @@ select:focus {
 
 .brand small {
   display: block;
-  color: #8492ad;
+  color: var(--teks-samping);
   font-size: 0.72rem;
   margin-top: 0.1rem;
 }
@@ -149,17 +233,17 @@ select:focus {
 .nav-item span {
   width: 1.2rem;
   text-align: center;
-  color: #8492ad;
+  color: var(--teks-samping);
 }
 
 .nav-item.aktif {
-  background: #24314a;
-  border-color: #3a4b6b;
-  color: #ffffff;
+  background: var(--tombol);
+  border-color: var(--tombol-garis);
+  color: var(--teks-aktif);
 }
 
 .nav-item.aktif span {
-  color: #7dd3a8;
+  color: var(--aksen);
 }
 
 .sidebar-footer {
@@ -168,11 +252,11 @@ select:focus {
   flex-direction: column;
   gap: 0.4rem;
   padding-top: 1rem;
-  border-top: 1px solid #25304a;
+  border-top: 1px solid var(--garis-sidebar);
 }
 
 .sidebar-footer small {
-  color: #8492ad;
+  color: var(--teks-samping);
   line-height: 1.4;
 }
 
@@ -180,7 +264,7 @@ select:focus {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  color: #ff9aa8;
+  color: var(--bahaya);
   font-size: 0.82rem;
 }
 
@@ -193,7 +277,7 @@ select:focus {
 }
 
 .status-titik.aktif {
-  color: #7dd3a8;
+  color: var(--aksen);
 }
 
 .konten {
@@ -209,26 +293,26 @@ select:focus {
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
   border-radius: 9px;
-  border: 1px solid #3a4b6b;
+  border: 1px solid var(--tombol-garis);
   font-size: 0.9rem;
 }
 
 .notifikasi.sukses {
-  color: #a7e9c8;
-  background: #16372b;
-  border-color: #275c46;
+  color: var(--sukses);
+  background: var(--sukses-latar);
+  border-color: var(--sukses-garis);
 }
 
 .notifikasi.gagal {
-  color: #ffb4be;
-  background: #3a2029;
-  border-color: #6b3643;
+  color: var(--bahaya);
+  background: var(--bahaya-latar);
+  border-color: var(--bahaya-garis);
 }
 
 .notifikasi.info {
-  color: #f4cf8b;
-  background: #3a2a17;
-  border-color: #6b5227;
+  color: var(--info);
+  background: var(--info-latar);
+  border-color: var(--info-garis);
 }
 
 .notifikasi button {
@@ -253,7 +337,7 @@ select:focus {
 
 .eyebrow {
   margin: 0 0 0.25rem;
-  color: #7dd3a8;
+  color: var(--aksen);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -266,7 +350,7 @@ select:focus {
 
 .deskripsi {
   margin: 0.4rem 0 0;
-  color: #aab7d0;
+  color: var(--teks-redup);
   font-size: 0.92rem;
 }
 
@@ -274,9 +358,9 @@ select:focus {
   margin-bottom: 1.25rem;
   padding: 0.8rem 1rem;
   border-radius: 9px;
-  color: #f4cf8b;
-  background: #3a2a17;
-  border: 1px solid #6b5227;
+  color: var(--info);
+  background: var(--info-latar);
+  border: 1px solid var(--info-garis);
   font-size: 0.9rem;
 }
 
@@ -292,13 +376,13 @@ select:focus {
   flex-direction: column;
   gap: 0.2rem;
   padding: 1rem;
-  background: #161d2d;
-  border: 1px solid #2d3952;
+  background: var(--panel);
+  border: 1px solid var(--garis);
   border-radius: 12px;
 }
 
 .kartu-stat span {
-  color: #aab7d0;
+  color: var(--teks-redup);
   font-size: 0.82rem;
 }
 
@@ -307,7 +391,7 @@ select:focus {
 }
 
 .kartu-stat small {
-  color: #8492ad;
+  color: var(--teks-samping);
   font-size: 0.75rem;
 }
 
@@ -325,7 +409,7 @@ select:focus {
 }
 
 .kontrol label span {
-  color: #aab7d0;
+  color: var(--teks-redup);
   font-size: 0.78rem;
 }
 
@@ -356,7 +440,7 @@ select:focus {
 }
 
 .judul-bagian span {
-  color: #8492ad;
+  color: var(--teks-samping);
   font-size: 0.8rem;
 }
 
@@ -371,8 +455,8 @@ select:focus {
   flex-direction: column;
   gap: 0.55rem;
   padding: 1rem;
-  background: #161d2d;
-  border: 1px solid #2d3952;
+  background: var(--panel);
+  border: 1px solid var(--garis);
   border-radius: 12px;
 }
 
@@ -394,8 +478,8 @@ select:focus {
   height: 34px;
   flex: 0 0 34px;
   border-radius: 9px;
-  background: #25324b;
-  color: #7dd3a8;
+  background: var(--ikon);
+  color: var(--aksen);
   font-weight: 700;
 }
 
@@ -407,23 +491,23 @@ select:focus {
 }
 
 .lencana.hijau {
-  background: #174633;
-  color: #7dd3a8;
+  background: var(--hijau-latar);
+  color: var(--aksen);
 }
 
 .lencana.biru {
-  background: #1e3355;
-  color: #9ecbff;
+  background: var(--biru-latar);
+  color: var(--teks-kode);
 }
 
 .lencana.kuning {
-  background: #4a3a17;
-  color: #f4cf8b;
+  background: var(--kuning-latar);
+  color: var(--info);
 }
 
 .lencana.merah {
-  background: #4a1f28;
-  color: #ff9aa8;
+  background: var(--merah-latar);
+  color: var(--bahaya);
 }
 
 .kartu-atas .lencana {
@@ -436,12 +520,12 @@ select:focus {
 .sumber,
 .versi-app {
   margin: 0;
-  color: #8492ad;
+  color: var(--teks-samping);
   font-size: 0.82rem;
 }
 
 .info {
-  color: #aab7d0;
+  color: var(--teks-redup);
   min-height: 2.4rem;
   line-height: 1.4;
 }
@@ -461,10 +545,10 @@ select:focus {
 
 .daftar,
 .daftar-bucket {
-  border: 1px solid #2d3952;
+  border: 1px solid var(--garis);
   border-radius: 11px;
   overflow: hidden;
-  background: #121827;
+  background: var(--permukaan-2);
 }
 
 .baris {
@@ -472,7 +556,7 @@ select:focus {
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 1rem;
   padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid #2d3952;
+  border-bottom: 1px solid var(--garis);
   align-items: center;
 }
 
@@ -482,7 +566,7 @@ select:focus {
 }
 
 .baris:nth-child(odd) {
-  background: #161d2d;
+  background: var(--panel);
 }
 
 .baris strong {
@@ -490,12 +574,12 @@ select:focus {
 }
 
 .versi-app {
-  color: #9ecbff;
+  color: var(--teks-kode);
 }
 
 .kosong {
   padding: 1rem;
-  color: #8492ad;
+  color: var(--teks-samping);
   text-align: center;
   font-size: 0.9rem;
 }
@@ -503,8 +587,8 @@ select:focus {
 .panel {
   padding: 1.25rem;
   margin-bottom: 1.25rem;
-  background: #161d2d;
-  border: 1px solid #2d3952;
+  background: var(--panel);
+  border: 1px solid var(--garis);
   border-radius: 12px;
 }
 
@@ -513,13 +597,13 @@ select:focus {
 }
 
 .panel p {
-  color: #aab7d0;
+  color: var(--teks-redup);
   font-size: 0.9rem;
   line-height: 1.55;
 }
 
 .catatan-panel {
-  color: #8492ad !important;
+  color: var(--teks-samping) !important;
   font-size: 0.82rem !important;
 }
 
@@ -537,7 +621,7 @@ select:focus {
 }
 
 .form-bucket label span {
-  color: #aab7d0;
+  color: var(--teks-redup);
   font-size: 0.78rem;
 }
 
@@ -547,7 +631,7 @@ select:focus {
 
 .petunjuk {
   margin: 0.6rem 0 0;
-  color: #ff9aa8 !important;
+  color: var(--bahaya) !important;
   font-size: 0.8rem !important;
 }
 
@@ -557,11 +641,11 @@ select:focus {
   align-items: center;
   gap: 1rem;
   padding: 0.8rem 0.9rem;
-  border-bottom: 1px solid #2d3952;
+  border-bottom: 1px solid var(--garis);
 }
 
 .baris-bucket:nth-child(odd) {
-  background: #161d2d;
+  background: var(--panel);
 }
 
 .info-bucket {
@@ -583,15 +667,15 @@ select:focus {
 
 .info-bucket small {
   width: 100%;
-  color: #8492ad;
+  color: var(--teks-samping);
   font-size: 0.75rem;
 }
 
 .blok-kode {
   position: relative;
   margin: 0.7rem 0;
-  background: #0d111a;
-  border: 1px solid #2d3952;
+  background: var(--kode-latar);
+  border: 1px solid var(--garis);
   border-radius: 9px;
 }
 
@@ -602,7 +686,7 @@ select:focus {
 }
 
 .blok-kode code {
-  color: #c7d6f0;
+  color: var(--kode-teks);
   font-size: 0.82rem;
   line-height: 1.5;
   white-space: pre;
@@ -620,9 +704,9 @@ select:focus {
   margin-top: 1rem;
   padding: 0.8rem 1rem;
   border-radius: 8px;
-  color: #f4cf8b;
-  background: #3a2a17;
-  border: 1px solid #6b5227;
+  color: var(--info);
+  background: var(--info-latar);
+  border: 1px solid var(--info-garis);
   font-size: 0.85rem;
   line-height: 1.5;
 }
@@ -638,7 +722,7 @@ select:focus {
     justify-content: space-between;
     padding: 0.75rem 1rem;
     border-right: none;
-    border-bottom: 1px solid #25304a;
+    border-bottom: 1px solid var(--garis-sidebar);
   }
 
   .navigasi {

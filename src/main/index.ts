@@ -1,8 +1,9 @@
 import { app, BrowserWindow, clipboard, ipcMain } from "electron"
 import { fileURLToPath } from "node:url"
 import fs from "node:fs"
+import path from "node:path"
 import { scoopManager } from "./scoop"
-import type { CatalogApp } from "../shared/types"
+import type { CatalogApp, Tema } from "../shared/types"
 
 const devUrl = process.env.VITE_DEV_SERVER_URL
 const rendererIndex = fileURLToPath(
@@ -11,6 +12,33 @@ const rendererIndex = fileURLToPath(
 const catalogPath = fileURLToPath(
   new URL("../../catalog/apps.json", import.meta.url),
 )
+const pengaturanPath = path.join(app.getPath("userData"), "settings.json")
+
+function temaValid(nilai: unknown): nilai is Tema {
+  return nilai === "sistem" || nilai === "terang" || nilai === "gelap"
+}
+
+function bacaTema(): Tema {
+  try {
+    const data = JSON.parse(fs.readFileSync(pengaturanPath, "utf8")) as {
+      tema?: unknown
+    }
+    return temaValid(data.tema) ? data.tema : "sistem"
+  } catch {
+    return "sistem"
+  }
+}
+
+function simpanTema(nilai: unknown): Tema {
+  const tema = temaValid(nilai) ? nilai : "sistem"
+  fs.mkdirSync(path.dirname(pengaturanPath), { recursive: true })
+  fs.writeFileSync(
+    pengaturanPath,
+    JSON.stringify({ tema }, null, 2),
+    "utf8",
+  )
+  return tema
+}
 
 function createWindow(): void {
   const window = new BrowserWindow({
@@ -80,6 +108,8 @@ function setupHandlers(): void {
   })
   ipcMain.handle("scoop-update", async () => scoopManager.update())
   ipcMain.handle("scoop-update-all", async () => scoopManager.updateAll())
+  ipcMain.handle("get-tema", () => bacaTema())
+  ipcMain.handle("set-tema", (_event, nilai: unknown) => simpanTema(nilai))
 }
 
 app.whenReady().then(() => {

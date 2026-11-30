@@ -15,6 +15,8 @@ const api: ScoopApi = {
   update: () => ipcRenderer.invoke("scoop-update"),
   updateAll: () => ipcRenderer.invoke("scoop-update-all"),
   copyText: (text) => ipcRenderer.invoke("copy-text", text),
+  getTema: () => ipcRenderer.invoke("get-tema"),
+  setTema: (tema) => ipcRenderer.invoke("set-tema", tema),
 }
 
 contextBridge.exposeInMainWorld("scoopApi", api)

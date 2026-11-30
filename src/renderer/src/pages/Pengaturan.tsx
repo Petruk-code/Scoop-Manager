@@ -1,5 +1,5 @@
 import { useState } from "react"
-import type { ScoopBucket, ScoopStatus } from "../../../shared/types"
+import type { ScoopBucket, ScoopStatus, Tema } from "../../../shared/types"
 import type { Jalankan } from "../types"
 
 interface Props {
@@ -7,6 +7,8 @@ interface Props {
   buckets: ScoopBucket[]
   busy: string | null
   jalankan: Jalankan
+  tema: Tema
+  gantiTema: (tema: Tema) => Promise<void>
 }
 
 const BUCKET_SAYA = {
@@ -15,6 +17,12 @@ const BUCKET_SAYA = {
 }
 
 const BAWAAN = new Set(["main", "extras", "versions", "nerd-fonts"])
+
+const PILIHAN_TEMA: { id: Tema; label: string }[] = [
+  { id: "sistem", label: "Sistem" },
+  { id: "terang", label: "Terang" },
+  { id: "gelap", label: "Gelap" },
+]
 
 function namaValid(nama: string): boolean {
   return /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(nama) && !nama.includes("..")
@@ -46,6 +54,8 @@ export default function Pengaturan({
   buckets,
   busy,
   jalankan,
+  tema,
+  gantiTema,
 }: Props) {
   const [nama, setNama] = useState("")
   const [sumber, setSumber] = useState("")
@@ -100,6 +110,26 @@ export default function Pengaturan({
           Update bucket
         </button>
       </header>
+
+      <section className="panel">
+        <h2>Tampilan</h2>
+        <p className="catatan-panel">
+          Pilih tema antarmuka. Preferensi disimpan di profil pengguna Anda.
+        </p>
+        <div className="aksi">
+          {PILIHAN_TEMA.map((pilihan) => (
+            <button
+              key={pilihan.id}
+              type="button"
+              className={tema === pilihan.id ? "tombol-primer" : ""}
+              disabled={busy !== null}
+              onClick={() => void gantiTema(pilihan.id)}
+            >
+              {pilihan.label}
+            </button>
+          ))}
+        </div>
+      </section>
 
       <section className="panel">
         <h2>Tambah bucket baru</h2>

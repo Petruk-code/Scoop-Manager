@@ -80,6 +80,15 @@
       "info": "Build kustom Sparkle dengan tweak Clean Uninstall Autodesk.",
       "website": "https://github.com/Petruk-code/Sparkle-Releases",
       "icon": ""
+    },
+    {
+      "name": "Scoop Manager",
+      "scoopId": "scoop-manager/scoop-manager",
+      "bucket": "scoop-manager",
+      "category": "Utilitas",
+      "info": "Antarmuka desktop untuk mengelola aplikasi Scoop.",
+      "website": "https://github.com/Petruk-code/Scoop-Manager",
+      "icon": ""
     }
   ]
 }

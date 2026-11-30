@@ -4,6 +4,7 @@ import type {
   InstalledApp,
   ScoopBucket,
   ScoopStatus,
+  Tema,
 } from "./types"
 
 export interface ScoopApi {
@@ -19,6 +20,8 @@ export interface ScoopApi {
   update: () => Promise<CommandResult>
   updateAll: () => Promise<CommandResult>
   copyText: (text: string) => Promise<void>
+  getTema: () => Promise<Tema>
+  setTema: (tema: Tema) => Promise<Tema>
 }
 
 declare global {

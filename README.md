@@ -6,10 +6,10 @@ membutuhkan hak admin.
 
 ## Status
 
-**Phase 3** — antarmuka sudah punya tiga halaman: Dashboard, Pengaturan bucket,
+**Phase 4** - antarmuka sudah punya tiga halaman: Dashboard, Pengaturan bucket,
 dan Panduan Shims & PATH. Adapter Scoop mendukung install/uninstall aplikasi,
 tambah/hapus bucket, daftar terpasang lewat `scoop export`, serta update bucket
-dan semua aplikasi. Build portabel Windows juga sudah tersedia.
+dan semua aplikasi. Build portabel Windows dan preferensi tema sudah tersedia.
 
 ## Prasyarat
 
@@ -54,11 +54,12 @@ pnpm typecheck
 3. Pengaturan bucket: lihat, tambah (https), dan hapus bucket
 4. Panduan Shims & PATH dengan perintah yang bisa disalin
 5. Update bucket dan semua aplikasi
+6. Tema terang/gelap/mengikuti sistem, disimpan di `%APPDATA%\scoop-manager\settings.json`
 
 ## Rencana phase berikutnya
 
-1. Pengaturan tema
-2. Publikasi paket portabel ke release dan manifest bucket untuk aplikasi ini
+1. Ikon aplikasi kustom
+2. Penandatanganan kode untuk rilis publik
 
 ## Bucket
 
@@ -74,10 +75,10 @@ Tambahkan dengan:
 scoop bucket add scoop-manager https://github.com/Petruk-code/Scoop-bucket
 ```
 
-Aplikasi dari bucket tersebut (`filebrowser`, `draw.io`, `modorganizer2`, dan
-`sparkle-custom`) sudah masuk katalog. Jika bucket belum aktif, kartunya akan
-menampilkan penanda **Bucket belum aktif** dan tombol **Tambah bucket** yang
-membuka halaman Pengaturan.
+Aplikasi dari bucket tersebut (`filebrowser`, `draw.io`, `modorganizer2`,
+`sparkle-custom`, dan `scoop-manager` sendiri) sudah masuk katalog. Jika bucket
+belum aktif, kartunya akan menampilkan penanda **Bucket belum aktif** dan tombol
+**Tambah bucket** yang membuka halaman Pengaturan.
 
 ## Batasan
 

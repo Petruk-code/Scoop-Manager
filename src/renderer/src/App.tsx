@@ -4,6 +4,7 @@ import type {
   InstalledApp,
   ScoopBucket,
   ScoopStatus,
+  Tema,
 } from "../../shared/types"
 import Dashboard from "./pages/Dashboard"
 import Panduan from "./pages/Panduan"
@@ -28,6 +29,7 @@ export default function App() {
   const [versiAplikasi, setVersiAplikasi] = useState("...")
   const [busy, setBusy] = useState<string | null>(null)
   const [notifikasi, setNotifikasi] = useState<Notifikasi | null>(null)
+  const [tema, setTema] = useState<Tema>("sistem")
 
   const muat = useCallback(async () => {
     try {
@@ -53,6 +55,58 @@ export default function App() {
   useEffect(() => {
     void muat()
   }, [muat])
+
+  const terapkanTema = useCallback((nilai: Tema) => {
+    const gelapSistem =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+    const terang = nilai === "terang" || (nilai === "sistem" && !gelapSistem)
+    document.documentElement.classList.toggle("tema-terang", terang)
+  }, [])
+
+  useEffect(() => {
+    window.scoopApi
+      .getTema()
+      .then((nilai) => {
+        setTema(nilai)
+        terapkanTema(nilai)
+      })
+      .catch((error) => console.error("Gagal memuat tema:", error))
+  }, [terapkanTema])
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return
+    const media = window.matchMedia("(prefers-color-scheme: dark)")
+    const onUbah = () => terapkanTema(tema)
+    media.addEventListener("change", onUbah)
+    return () => media.removeEventListener("change", onUbah)
+  }, [tema, terapkanTema])
+
+  const gantiTema = useCallback(
+    async (nilai: Tema) => {
+      try {
+        const tersimpan = await window.scoopApi.setTema(nilai)
+        setTema(tersimpan)
+        terapkanTema(tersimpan)
+        const label =
+          tersimpan === "terang"
+            ? "Terang"
+            : tersimpan === "gelap"
+              ? "Gelap"
+              : "Sistem"
+        setNotifikasi({
+          teks: `Tema diubah ke ${label}.`,
+          jenis: "sukses",
+        })
+      } catch (error) {
+        setNotifikasi({
+          teks: `Gagal menyimpan tema: ${String(error)}`,
+          jenis: "gagal",
+        })
+      }
+    },
+    [terapkanTema],
+  )
 
   const jalankan = useCallback<Jalankan>(
     async (label, aksi, sukses) => {
@@ -156,6 +210,8 @@ export default function App() {
             buckets={buckets}
             busy={busy}
             jalankan={jalankan}
+            tema={tema}
+            gantiTema={gantiTema}
           />
         )}
         {halaman === "panduan" && <Panduan />}
