@@ -1,6 +1,12 @@
 import type { CommandResult } from "../../shared/types"
 
-export type Halaman = "dashboard" | "pengaturan" | "panduan"
+export type Halaman =
+  | "dashboard"
+  | "katalog"
+  | "terpasang"
+  | "update"
+  | "pengaturan"
+  | "panduan"
 
 export type JenisPesan = "sukses" | "gagal" | "info"
 

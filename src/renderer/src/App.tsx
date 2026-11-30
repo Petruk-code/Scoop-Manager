@@ -7,12 +7,18 @@ import type {
   Tema,
 } from "../../shared/types"
 import Dashboard from "./pages/Dashboard"
+import Katalog from "./pages/Katalog"
 import Panduan from "./pages/Panduan"
 import Pengaturan from "./pages/Pengaturan"
+import Terpasang from "./pages/Terpasang"
+import Update from "./pages/Update"
 import type { Halaman, Jalankan, Notifikasi } from "./types"
 
 const NAVIGASI: { id: Halaman; label: string; simbol: string }[] = [
   { id: "dashboard", label: "Dashboard", simbol: "▦" },
+  { id: "katalog", label: "Katalog App", simbol: "▤" },
+  { id: "terpasang", label: "Terpasang", simbol: "◈" },
+  { id: "update", label: "Update", simbol: "↻" },
   { id: "pengaturan", label: "Pengaturan", simbol: "⚙" },
   { id: "panduan", label: "Panduan", simbol: "?" },
 ]
@@ -156,7 +162,10 @@ export default function App() {
               type="button"
               className={halaman === item.id ? "nav-item aktif" : "nav-item"}
               aria-current={halaman === item.id ? "page" : undefined}
-              onClick={() => setHalaman(item.id)}
+              onClick={() => {
+                setHalaman(item.id)
+                setNotifikasi(null)
+              }}
             >
               <span aria-hidden="true">{item.simbol}</span>
               {item.label}
@@ -199,9 +208,36 @@ export default function App() {
             catalog={catalog}
             installed={installed}
             buckets={buckets}
+            onNavigasi={setHalaman}
+          />
+        )}
+        {halaman === "katalog" && (
+          <Katalog
+            status={status}
+            catalog={catalog}
+            installed={installed}
+            buckets={buckets}
             busy={busy}
             jalankan={jalankan}
             onBukaPengaturan={() => setHalaman("pengaturan")}
+          />
+        )}
+        {halaman === "terpasang" && (
+          <Terpasang
+            status={status}
+            catalog={catalog}
+            installed={installed}
+            busy={busy}
+            jalankan={jalankan}
+            onBukaKatalog={() => setHalaman("katalog")}
+          />
+        )}
+        {halaman === "update" && (
+          <Update
+            status={status}
+            buckets={buckets}
+            busy={busy}
+            jalankan={jalankan}
           />
         )}
         {halaman === "pengaturan" && (

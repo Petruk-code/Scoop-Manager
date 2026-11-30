@@ -6,11 +6,15 @@ membutuhkan hak admin.
 
 ## Status
 
-**Phase 5** - antarmuka sudah punya tiga halaman: Dashboard, Pengaturan bucket,
-dan Panduan Shims & PATH. Adapter Scoop mendukung install/uninstall aplikasi,
-tambah/hapus bucket, daftar terpasang lewat `scoop export`, serta update bucket
-dan semua aplikasi. Build portabel Windows, preferensi tema, dan ikon kustom
-sudah tersedia.
+**Phase 5** - antarmuka sudah punya enam halaman: Dashboard, Katalog App,
+Terpasang, Update, Pengaturan bucket, dan Panduan Shims & PATH. Dashboard hanya
+berisi ringkasan; daftar aplikasi dipisah ke halaman Katalog dan Terpasang.
+Adapter Scoop mendukung install/uninstall aplikasi, tambah/hapus bucket, daftar
+terpasang lewat `scoop export`, serta update bucket dan semua aplikasi. Build
+portabel Windows, preferensi tema, dan ikon kustom sudah tersedia.
+
+Gaya warna dan tata letak sidebar terinspirasi dari antarmuka Sparkle, tetapi
+kode antarmuka Scoop Manager ditulis ulang dan proyek ini tetap berlisensi MIT.
 
 Katalog mencakup aplikasi dari bucket resmi (`main`, `extras`, `versions`,
 `nerd-fonts`) dan bucket pribadi `scoop-manager`. Aplikasi yang sudah tersedia
@@ -60,13 +64,14 @@ pnpm typecheck
 
 ## Fitur
 
-1. Dashboard: status Scoop, pencarian, filter kategori, katalog, dan daftar
-   aplikasi terpasang
-2. Install/uninstall aplikasi lewat adapter Scoop
-3. Pengaturan bucket: lihat, tambah (https), dan hapus bucket
-4. Panduan Shims & PATH dengan perintah yang bisa disalin
-5. Update bucket dan semua aplikasi
-6. Tema terang/gelap/mengikuti sistem, disimpan di `%APPDATA%\scoop-manager\settings.json`
+1. Dashboard: ringkasan status Scoop, jumlah aplikasi, bucket, dan pintasan
+2. Katalog App: pencarian, filter kategori, pengelompokan per kategori, dan
+   perintah `scoop install <id>` yang bisa disalin
+3. Terpasang: daftar dari `scoop export` dan uninstall per aplikasi
+4. Update: `scoop update` dan `scoop update *`
+5. Pengaturan bucket: lihat, tambah (https), dan hapus bucket
+6. Panduan Shims & PATH dengan perintah yang bisa disalin
+7. Tema terang/gelap/mengikuti sistem, disimpan di `%APPDATA%\scoop-manager\settings.json`
 
 ## Rencana phase berikutnya
 
